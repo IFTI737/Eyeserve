@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  EyeServe design tokens.
+  Light theme (default): soft blue-grey page, white panels, deep navy ink,
+  a clear blue accent and a bright lime for the main actions.
+  Dark theme: the same idea on a deep navy night.
+*/
+:root {
+  --bg: #edf2f7;
+  --surface: #ffffff;
+  --surface-2: #f4f7fb;
+  --ink: #1b2135;
+  --navy: #192752;
+  --muted: #535d77;
+  --faint: #8790a8;
+  --line: #dde4ee;
+  --line-strong: #c7d1e0;
+  --blue: #1f74b4;
+  --sky: #3f97d6;
+  --lime: #d9f34a;
+  --lime-ink: #192752;
+  --amber: #c97a00;
+  --red: #e5484d;
+  --hero-from: #a9d5f5;
+  --hero-mid: #3f8ccc;
+  --hero-to: #11305f;
+  --footer: #192752;
+}
+
+.dark,
+.force-dark {
+  --bg: #070d1f;
+  --surface: #0f1830;
+  --surface-2: #142042;
+  --ink: #e3e7f2;
+  --navy: #f2f5fc;
+  --muted: #9ba6c3;
+  --faint: #66718f;
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.26);
+  --blue: #63b5ee;
+  --sky: #3f97d6;
+  --lime: #d9f34a;
+  --lime-ink: #192752;
+  --amber: #ffb547;
+  --red: #ff6369;
+  --hero-from: #1b4a80;
+  --hero-mid: #12305f;
+  --hero-to: #070d1f;
+  --footer: #0c1530;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-blue: var(--blue);
+  --color-sky: var(--sky);
+  --color-lime: var(--lime);
+  --color-lime-ink: var(--lime-ink);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-footer: var(--footer);
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-shoulders), "Arial Narrow", Impact, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- Building blocks ---------- */
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+/* Big condensed uppercase headings, like a poster */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  color: var(--navy);
+}
+
+/* Lowercase serif italic accent inside a display heading */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+
+/* Rounded panel that sits inset from the page edges */
+.panel {
+  background: var(--surface);
+  border-radius: 28px;
+  margin-inline: 8px;
+}
+@media (min-width: 768px) {
+  .panel {
+    margin-inline: 12px;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--sky) 45%, transparent);
+  box-shadow: 0 24px 50px -28px color-mix(in oklab, var(--navy) 45%, transparent);
+}
+
+.btn-lime {
+  box-shadow: 0 10px 30px -10px rgba(185, 214, 28, 0.8);
+}
+
+/* Lime square used as a full stop in headlines */
+.dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.04em;
+  background: var(--lime);
+  vertical-align: baseline;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--navy) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--navy) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---------- Scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -14px, 0) scale(1.02); }
+}
+@keyframes shoulder {
+  0%, 100% { transform: rotate(-8deg); }
+  45%, 60% { transform: rotate(14deg); }
+}
+@keyframes elbow {
+  0%, 100% { transform: rotate(18deg); }
+  45%, 60% { transform: rotate(-22deg); }
+}
+@keyframes wrist {
+  0%, 100% { transform: rotate(-6deg); }
+  45%, 60% { transform: rotate(16deg); }
+}
+@keyframes grip-l {
+  0%, 40%, 100% { transform: rotate(-14deg); }
+  50%, 62% { transform: rotate(0deg); }
+}
+@keyframes grip-r {
+  0%, 40%, 100% { transform: rotate(14deg); }
+  50%, 62% { transform: rotate(0deg); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes grow {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-drift { animation: drift 9s ease-in-out infinite; }
+.animate-marquee { animation: marquee 38s linear infinite; }
+.animate-dash { stroke-dasharray: 6 8; animation: dash 1.6s linear infinite; }
+.animate-ping-soft { animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-scanline { animation: scanline 4.5s linear infinite; }
+.animate-orbit { animation: orbit 40s linear infinite; }
+
+.hero-in > * {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.hero-in > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-in > *:nth-child(2) { animation-delay: 0.15s; }
+.hero-in > *:nth-child(3) { animation-delay: 0.28s; }
+.hero-in > *:nth-child(4) { animation-delay: 0.4s; }
+.hero-in > *:nth-child(5) { animation-delay: 0.52s; }
+
+/* Robot arm joints: each group rotates around its own pivot */
+.arm-shoulder { transform-box: view-box; transform-origin: 120px 300px; animation: shoulder 6s ease-in-out infinite; }
+.arm-elbow { transform-box: view-box; transform-origin: 160px 170px; animation: elbow 6s ease-in-out infinite; }
+.arm-wrist { transform-box: view-box; transform-origin: 300px 140px; animation: wrist 6s ease-in-out infinite; }
+.arm-grip-l { transform-box: view-box; transform-origin: 352px 150px; animation: grip-l 6s ease-in-out infinite; }
+.arm-grip-r { transform-box: view-box; transform-origin: 352px 170px; animation: grip-r 6s ease-in-out infinite; }
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .hero-in > * { opacity: 1; }
+}
